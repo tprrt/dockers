@@ -93,7 +93,7 @@ if [ $# -gt 4 ] ; then
     exit 1
 fi
 
-while [[ $# > 0 ]]; do
+while [[ $# -gt 0 ]]; do
     case $1 in
         -d|--debug)
             _ENV['DEBUG']="--debug";
