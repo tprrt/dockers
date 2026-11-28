@@ -28,6 +28,7 @@ RUN apt-get update \
         python3 \
         python-is-python3 \
         python3-lz4 \
+        sudo \
         wget \
         xz-utils \
     && apt-get -y autoremove --purge \
