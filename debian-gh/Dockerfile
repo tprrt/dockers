@@ -31,6 +31,8 @@ RUN wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
 
 FROM debian:trixie-slim
 
+LABEL maintainer="Thomas Perrot thomas.perrot@tupi.fr"
+
 COPY --from=builder /usr/share/keyrings/githubcli-archive-keyring.gpg /usr/share/keyrings/githubcli-archive-keyring.gpg
 COPY --from=builder /etc/apt/sources.list.d/github-cli.list /etc/apt/sources.list.d/github-cli.list
 
