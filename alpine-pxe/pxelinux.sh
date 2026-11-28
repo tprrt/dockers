@@ -22,7 +22,7 @@ umask 022
 # Set environment
 declare -A _ENV
 
-_ENV['NAME']=$(basename $0)
+_ENV['NAME']=$(basename "$0")
 
 _ENV['IP']=""
 _ENV['SUBNET']=""
@@ -64,21 +64,11 @@ function _info() {
 
 
 function _exec() {
-    local status=1
-
-    if [[ -z ${_ENV['DRYRUN']} ]] ; then
-        echo $@
-        eval $@ ; status=$?
-    else
-        eval $@ ${_ENV['DRYRUN']} 2>/dev/null ; status=$?
-        if [ $status -eq 0 ] ; then
-            echo $@ ${_ENV['DRYRUN']}
-        else
-            echo $@
-            status=0
-        fi
+    echo "$*"
+    if [[ -n ${_ENV['DRYRUN']} ]] ; then
+        return 0
     fi
-    return $status
+    "$@"
 }
 
 
@@ -89,7 +79,7 @@ function _exec() {
 
 # Parse parameter and options
 if [ $# -gt 4 ] ; then
-    _usage ${_ENV['NAME']}
+    _usage "${_ENV['NAME']}"
     exit 1
 fi
 
@@ -100,14 +90,14 @@ while [[ $# -gt 0 ]]; do
             set -x
             ;;
         -h|--help)
-            _usage ${_ENV['NAME']};
+            _usage "${_ENV['NAME']}";
             exit 0
             ;;
         -n|--dry-run)
             _ENV['DRYRUN']="--dry-run"
             ;;
         *)
-            _usage ${_ENV['NAME']};
+            _usage "${_ENV['NAME']}";
             exit 1
             ;;
     esac
@@ -130,18 +120,18 @@ if [ -z "${_ENV['IP']}" ] && [ -z "${_ENV['DRYRUN']}" ] ; then
 fi
 
 # Configure iptables
-_exec "iptables -t nat -A POSTROUTING -j MASQUERADE" || _die "Unable to configure iptables"
+_exec iptables -t nat -A POSTROUTING -j MASQUERADE || _die "Unable to configure iptables"
 
-_exec "dnsmasq \
+_exec dnsmasq \
         --log-dhcp \
         --dhcp-no-override \
         --interface=tap0 \
-        --dhcp-range=${_ENV['IP']},proxy \
-        --dhcp-boot=pxelinux.0,pxeserver,${_ENV['IP']} \
-        --pxe-service=x86PC,\"Install Linux\",pxelinux \
+        --dhcp-range="${_ENV['IP']},proxy" \
+        --dhcp-boot="pxelinux.0,pxeserver,${_ENV['IP']}" \
+        --pxe-service="x86PC,Install Linux,pxelinux" \
         --enable-tftp --tftp-root=/tftp \
-        --dhcp-option=6,${_ENV['IP']} \
-        --no-daemon" \
+        --dhcp-option="6,${_ENV['IP']}" \
+        --no-daemon \
       || _die "Unable to start dnsmasq"
 
 # Should be never reached
