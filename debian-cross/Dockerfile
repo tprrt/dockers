@@ -60,35 +60,41 @@ RUN apt-get update \
     && locale-gen en_US.UTF-8 \
     && update-locale
 
-RUN wget https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--${VERSION}-${RELEASE}.tar.xz \
-        --secure-protocol=TLSv1_2 --max-redirect=0 -q  \
+RUN wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--${VERSION}-${RELEASE}.tar.xz \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--${VERSION}-${RELEASE}.sha256 \
+    && sha256sum -c aarch64--glibc--${VERSION}-${RELEASE}.sha256 \
     && tar xf aarch64--glibc--${VERSION}-${RELEASE}.tar.xz \
         --exclude="bin/python3*" \
         --exclude="include/python3*" \
         --exclude="lib/pkgconfig/python3*" \
         --exclude="lib/python3*" \
         --exclude="share/man/man1/python3*" \
-    && rm -f aarch64--glibc--${VERSION}-${RELEASE}.tar.xz
+    && rm -f aarch64--glibc--${VERSION}-${RELEASE}.tar.xz aarch64--glibc--${VERSION}-${RELEASE}.sha256
 
-RUN wget https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/tarballs/armv7-eabihf--glibc--${VERSION}-${RELEASE}.tar.xz \
-        --secure-protocol=TLSv1_2 --max-redirect=0 -q  \
+RUN wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/tarballs/armv7-eabihf--glibc--${VERSION}-${RELEASE}.tar.xz \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/armv7-eabihf/tarballs/armv7-eabihf--glibc--${VERSION}-${RELEASE}.sha256 \
+    && sha256sum -c armv7-eabihf--glibc--${VERSION}-${RELEASE}.sha256 \
     && tar xf armv7-eabihf--glibc--${VERSION}-${RELEASE}.tar.xz \
         --exclude="bin/python3*" \
         --exclude="include/python3*" \
         --exclude="lib/pkgconfig/python3*" \
         --exclude="lib/python3*" \
         --exclude="share/man/man1/python3*" \
-    && rm -f armv7-eabihf--glibc--${VERSION}-${RELEASE}.tar.xz
+    && rm -f armv7-eabihf--glibc--${VERSION}-${RELEASE}.tar.xz armv7-eabihf--glibc--${VERSION}-${RELEASE}.sha256
 
-RUN wget https://toolchains.bootlin.com/downloads/releases/toolchains/riscv64-lp64d/tarballs/riscv64-lp64d--glibc--${VERSION}-${RELEASE}.tar.xz \
-        --secure-protocol=TLSv1_2 --max-redirect=0 -q  \
+RUN wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/riscv64-lp64d/tarballs/riscv64-lp64d--glibc--${VERSION}-${RELEASE}.tar.xz \
+        https://toolchains.bootlin.com/downloads/releases/toolchains/riscv64-lp64d/tarballs/riscv64-lp64d--glibc--${VERSION}-${RELEASE}.sha256 \
+    && sha256sum -c riscv64-lp64d--glibc--${VERSION}-${RELEASE}.sha256 \
     && tar xf riscv64-lp64d--glibc--${VERSION}-${RELEASE}.tar.xz \
         --exclude="bin/python3*" \
         --exclude="include/python3*" \
         --exclude="lib/pkgconfig/python3*" \
         --exclude="lib/python3*" \
         --exclude="share/man/man1/python3*" \
-    && rm -f riscv64-lp64d--glibc--${VERSION}-${RELEASE}.tar.xz
+    && rm -f riscv64-lp64d--glibc--${VERSION}-${RELEASE}.tar.xz riscv64-lp64d--glibc--${VERSION}-${RELEASE}.sha256
 
 RUN pip3 install --break-system-packages --no-cache-dir dtschema==v2022.08.1
 
