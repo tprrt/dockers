@@ -98,7 +98,7 @@ Stop the container:
 
     podman container stop -t=1 tprrt/fedora-ngdevkit
     podman container rm tprrt/fedora-ngdevkit
-    xhost -"local:podman@
+    xhost -"local:podman@"
 
 
 .. _ngdevkit: https://github.com/dciabrin/ngdevkit

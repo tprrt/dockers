@@ -54,7 +54,7 @@ Stop the container:
 
     podman container stop -t=1 tprrt/debian-oe
     podman container rm tprrt/debian-oe
-    xhost -"local:podman@
+    xhost -"local:podman@"
 
 
 .. _OpenEmbedded: https://openembedded.org

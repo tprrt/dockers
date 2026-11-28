@@ -49,7 +49,7 @@ Stop the container:
 
     podman container stop -t=1 tprrt/debian-devkitpro-[arm|arm64|ppc]
     podman container rm tprrt/debian-devkitpro-[arm|arm64|ppc]
-    xhost -"local:podman@
+    xhost -"local:podman@"
 
 
 .. _devkitPro: https://devkitpro.org
