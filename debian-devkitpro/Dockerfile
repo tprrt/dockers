@@ -68,7 +68,8 @@ RUN dkp-pacman -Syyu --noconfirm \
 ENV DEVKITARM=${DEVKITPRO}/devkitARM
 
 RUN useradd -m devuser \
-    && echo "devuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+    && echo "devuser ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/devuser \
+    && chmod 0440 /etc/sudoers.d/devuser
 
 USER devuser
 
@@ -85,7 +86,8 @@ RUN dkp-pacman -Syyu --noconfirm \
 ENV DEVKITARM=${DEVKITPRO}/devkitARM
 
 RUN useradd -m devuser \
-    && echo "devuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+    && echo "devuser ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/devuser \
+    && chmod 0440 /etc/sudoers.d/devuser
 
 USER devuser
 
@@ -103,7 +105,8 @@ ENV DEVKITPPC=${DEVKITPRO}/devkitPPC
 ENV DEVKITARM=${DEVKITPRO}/devkitARM
 
 RUN useradd -m devuser \
-    && echo "devuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+    && echo "devuser ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/devuser \
+    && chmod 0440 /etc/sudoers.d/devuser
 
 USER devuser
 

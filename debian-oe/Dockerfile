@@ -68,7 +68,8 @@ RUN pip3 install --break-system-packages --no-cache-dir kas==5.2
 RUN mkdir /tmp/qemu-tap-locks && touch /tmp/qemu-tap-locks/tap0.skip
 
 RUN useradd -m devuser \
-    && echo "devuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+    && echo "devuser ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/devuser \
+    && chmod 0440 /etc/sudoers.d/devuser
 
 USER devuser
 
