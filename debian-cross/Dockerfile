@@ -5,8 +5,8 @@ FROM debian:trixie-slim
 
 LABEL maintainer="Thomas Perrot thomas.perrot@tupi.fr"
 
-ENV VERSION="stable"
-ENV RELEASE="2026.08-1"
+ARG VERSION="stable"
+ARG RELEASE="2026.08-1"
 
 RUN apt-get update \
     && export DEBIAN_FRONTEND=noninteractive \
