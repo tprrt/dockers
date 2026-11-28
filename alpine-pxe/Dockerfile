@@ -1,26 +1,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2020-2026 Thomas Perrot <thomas.perrot@tupi.fr>
 
-FROM alpine:3.12
+FROM alpine:3.24
 
 LABEL maintainer="Thomas Perrot thomas.perrot@tupi.fr"
 
-RUN apk add --no-cache --update \
+RUN apk add --no-cache \
     bash \
     dnsmasq \
-    iptables  \
+    dumb-init \
+    iptables \
     syslinux \
     tar \
-    wget \
-    && rm -rf /var/cache/apk/*
+    wget
 
 RUN mkdir -p /tftp/pxelinux.cfg \
     && cp /usr/share/syslinux/pxelinux.0 /tftp/pxelinux.0 \
     && cp /usr/share/syslinux/ldlinux.c32 /tftp/ldlinux.c32
-
-RUN apkArch="$(apk --print-arch)" ; \
-    wget -O /usr/local/bin/dumb-init https://github.com/Yelp/dumb-init/releases/download/v1.2.2/dumb-init_1.2.2_${apkArch} \
-    && chmod +x /usr/local/bin/dumb-init
 
 COPY pxelinux.sh /usr/local/bin/pxelinux.sh
 RUN chmod +x /usr/local/bin/pxelinux.sh
@@ -36,5 +32,5 @@ EXPOSE 4011/udp
 
 WORKDIR /tftp
 
-ENTRYPOINT ["/usr/local/bin/dumb-init", "--"]
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 CMD ["pxelinux.sh"]
