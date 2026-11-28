@@ -46,19 +46,19 @@ EOF
 }
 
 function _die() {
-    echo "\033[0;31m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} fatal: $@ \033[0m" >&2
+    echo -e "\033[0;31m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} fatal: $@ \033[0m" >&2
     exit 1
 }
 
 
 function _error() {
-    echo "\033[0;31m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} error: $@ \033[0m" >&2
+    echo -e "\033[0;31m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} error: $@ \033[0m" >&2
     return 1
 }
 
 
 function _info() {
-    echo "\033[0;0m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} info: $@ \033[0m"
+    echo -e "\033[0;0m[$(date +%d%m%Y\ %H:%M:%S)] ${_ENV['NAME']} info: $@ \033[0m"
     return 0
 }
 
