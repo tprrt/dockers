@@ -33,6 +33,12 @@ FROM debian:trixie-slim
 
 LABEL maintainer="Thomas Perrot thomas.perrot@tupi.fr"
 
+RUN apt-get update \
+    && export DEBIAN_FRONTEND=noninteractive \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && apt-get -y clean \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=builder /usr/share/keyrings/githubcli-archive-keyring.gpg /usr/share/keyrings/githubcli-archive-keyring.gpg
 COPY --from=builder /etc/apt/sources.list.d/github-cli.list /etc/apt/sources.list.d/github-cli.list
 
@@ -40,7 +46,6 @@ RUN apt-get update \
     && export DEBIAN_FRONTEND=noninteractive \
     && apt-get install -y --no-install-recommends \
 	bash \
-	ca-certificates \
 	dumb-init \
 	gh \
 	locales \
