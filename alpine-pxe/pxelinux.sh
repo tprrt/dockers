@@ -125,6 +125,9 @@ fi
 
 # Get network information
 _ENV['IP']=$(ip addr show dev tap0 | awk -F '[ /]+' '/global/ {print $3}' | head -1)
+if [ -z "${_ENV['IP']}" ] && [ -z "${_ENV['DRYRUN']}" ] ; then
+    _die "no global address on tap0"
+fi
 
 # Configure iptables
 _exec "iptables -t nat -A POSTROUTING -j MASQUERADE" || _die "Unable to configure iptables"
