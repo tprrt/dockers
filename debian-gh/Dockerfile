@@ -56,8 +56,7 @@ RUN apt-get update \
     && locale-gen en_US.UTF-8 \
     && update-locale
 
-RUN useradd -m devuser \
-    && echo "devuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+RUN useradd -m devuser
 
 USER devuser
 
