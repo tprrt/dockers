@@ -26,9 +26,9 @@ Run the container:
 
     cd <src>
     podman run --rm -i -t \
-        --security-opt seccomp=unconfined --security-opt label=disable \
+        --security-opt seccomp=unconfined \
         --userns=keep-id:uid=$(id -u),gid=$(id -g) \
-        --mount type=bind,source=$(pwd),target=/src \
+        --mount type=bind,source=$(pwd),target=/src,relabel=shared \
         --workdir /src \
         --pids-limit=0 \
         tprrt/alpine-cmake

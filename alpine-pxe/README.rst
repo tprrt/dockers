@@ -30,9 +30,9 @@ Run the container:
 
     cd <pxelinux.cfg>
     podman run --rm -i -t \
-        --security-opt seccomp=unconfined --security-opt label=disable \
+        --security-opt seccomp=unconfined \
         --userns=keep-id:uid=$(id -u),gid=$(id -g) \
-        --mount type=bind,source=$(pwd),target=/tftp/pxelinux.cfg \
+        --mount type=bind,source=$(pwd),target=/tftp/pxelinux.cfg,relabel=shared \
         --workdir /tftp/pxelinux.cfg \
         --cap-add=NET_ADMIN --cap-add=NET_RAW \
         --net host \
