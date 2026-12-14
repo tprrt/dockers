@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2020-2026 Thomas Perrot <thomas.perrot@tupi.fr>
 
-FROM fedora:44
+FROM fedora:45
 
 LABEL maintainer="Thomas Perrot thomas.perrot@tupi.fr"
 
